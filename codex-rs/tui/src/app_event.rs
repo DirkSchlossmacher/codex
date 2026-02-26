@@ -326,21 +326,21 @@ pub(crate) enum AppEvent {
 
     /// Live update for the in-progress voice recording placeholder. Carries
     /// the placeholder `id` and the text to display (e.g., an ASCII meter).
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(feature = "voice-input")]
     UpdateRecordingMeter {
         id: String,
         text: String,
     },
 
     /// Voice transcription finished for the given placeholder id.
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(feature = "voice-input")]
     TranscriptionComplete {
         id: String,
         text: String,
     },
 
     /// Voice transcription failed; remove the placeholder identified by `id`.
-    #[cfg(not(target_os = "linux"))]
+    #[cfg(feature = "voice-input")]
     TranscriptionFailed {
         id: String,
         #[allow(dead_code)]

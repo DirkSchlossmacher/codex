@@ -2840,15 +2840,15 @@ impl App {
                     ));
                 }
             },
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(feature = "voice-input")]
             AppEvent::TranscriptionComplete { id, text } => {
                 self.chat_widget.replace_transcription(&id, &text);
             }
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(feature = "voice-input")]
             AppEvent::TranscriptionFailed { id, error: _ } => {
                 self.chat_widget.remove_transcription_placeholder(&id);
             }
-            #[cfg(not(target_os = "linux"))]
+            #[cfg(feature = "voice-input")]
             AppEvent::UpdateRecordingMeter { id, text } => {
                 // Update in place to preserve the element id for subsequent frames.
                 let updated = self.chat_widget.update_transcription_in_place(&id, &text);
